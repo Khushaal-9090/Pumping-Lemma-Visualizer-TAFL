@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pumping Lemma Visualizer</title>
+    <meta name="description"
+        content="Interactive educational tool for understanding the Pumping Lemma for Regular Languages.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel">
+            <header>
+                <h1>Pumping Lemma</h1>
+                <p class="subtitle">For Regular Languages</p>
+            </header>
+
+            <div class="theory-section">
+                <h2>The Theorem</h2>
+                <div class="theorem-box">
+                    <p>If a language <strong>L</strong> is regular, there exists a pumping length <strong>p &ge;
+                            1</strong> such that any string <strong>w &in; L</strong> with <strong>|w| &ge; p</strong>
+                        can be written as <strong>w = xyz</strong>, satisfying:</p>
+                    <ol>
+                        <li><strong>|y| &ge; 1</strong> <em>(y is not empty)</em></li>
+                        <li><strong>|xy| &le; p</strong> <em>(xy is within the pumping length)</em></li>
+                        <li><strong>For all i &ge; 0, xy<sup>i</sup>z &in; L</strong></li>
+                    </ol>
+                </div>
+
+                <h2>How to use this tool</h2>
+                <p class="instruction-text">
+                    This tool helps you test strings against the Pumping Lemma conditions.
+                    If you can find a valid string <strong>w</strong> where the lemma fails (meaning at least one pumped
+                    string <strong>xy<sup>i</sup>z</strong> is not in <strong>L</strong> for every possible split), you
+                    prove the language is <strong>NOT regular</strong>.
+                </p>
+            </div>
+
+
+        </aside>
+
+        <main class="main-content">
+            <section class="card glass-panel config-section">
+                <div class="header-with-icon">
+                    <div class="icon-circle">1</div>
+                    <h2>Configure Language & String</h2>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="language-select">Select Language Model (L)</label>
+                        <select id="language-select">
+                            <option value="anbn">L = { aⁿbⁿ | n ≥ 0 } (Non-Regular)</option>
+                            <option value="palindrome">L = { w | w is a palindrome } (Non-Regular)</option>
+                            <option value="abstar">L = { (ab)ⁿ | n ≥ 0 } (Regular)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group flex-2">
+                            <label for="string-input">Sample String (w)</label>
+                            <input type="text" id="string-input" value="aabb" placeholder="e.g. aabb"
+                                autocomplete="off">
+                            <span class="error-text" id="string-error"></span>
+                        </div>
+                        <div class="input-group flex-1">
+                            <label for="p-input">Pumping Length (p)</label>
+                            <input type="number" id="p-input" value="2" min="1" max="20">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card glass-panel decomposition-section">
+                <div class="header-with-icon">
+                    <div class="icon-circle">2</div>
+                    <h2>Decompose String (w = xyz)</h2>
+                </div>
+
+                <div class="decomposition-rules">
+                    <span class="rule badge" id="rule-1">|y| &ge; 1</span>
+                    <span class="rule badge" id="rule-2">|xy| &le; p</span>
+                </div>
+
+                <div class="string-visualizer" id="original-string-visualizer">
+                </div>
+
+                <div class="manual-sliders" id="split-controls">
+                    <p class="slider-label">Adjust Split (Optional):</p>
+                    <div class="range-container">
+                        <label for="x-slider">End of x:</label>
+                        <input type="range" id="x-slider" min="0" max="3" value="1">
+                    </div>
+                    <div class="range-container">
+                        <label for="y-slider">End of y:</label>
+                        <input type="range" id="y-slider" min="1" max="4" value="2">
+                    </div>
+                </div>
+                <div class="status-box" id="decomposition-status">
+                </div>
+            </section>
+
+            <section class="card glass-panel pumping-section">
+                <div class="header-with-icon">
+                    <div class="icon-circle">3</div>
+                    <h2>Pump the String (y<sup>i</sup>)</h2>
+                </div>
+
+                <div class="pumping-controls">
+                    <div class="input-group">
+                        <label for="i-slider">Repetitions (i) = <span id="i-value-display">2</span></label>
+                        <input type="range" id="i-slider" min="0" max="5" value="2" step="1">
+                    </div>
+                </div>
+
+                <div class="pumped-string-container">
+                    <div class="pumped-string-visualizer" id="pumped-string-visualizer">
+                    </div>
+                </div>
+
+                <div class="membership-result" id="membership-result">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="languageLogic.js"></script>
+    <script src="uiEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
